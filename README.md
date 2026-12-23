@@ -15,6 +15,20 @@ Responses that format to more than 1,000,000 characters are shown as plain text,
 
 ## Install
 
+1. Download `json-lens-<version>.zip` from [Releases](https://github.com/ttsalpha/json-lens/releases/latest) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the `json-lens` folder.
+
+Chrome loads the extension from that folder, so keep it after installing.
+
+Then open any URL that returns JSON. Refresh tabs that were already open.
+
+### Update
+
+Download the new zip, replace the contents of the `json-lens` folder, click the reload icon on the JSON Lens card in `chrome://extensions`, then refresh open JSON tabs.
+
+## Build from source
+
 ```sh
 pnpm install
 pnpm build
@@ -23,6 +37,12 @@ pnpm build
 Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select `dist`.
 
 After rebuilding, reload the extension and refresh open JSON tabs.
+
+To build the release zip:
+
+```sh
+pnpm package
+```
 
 ## Test
 

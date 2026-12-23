@@ -32,3 +32,9 @@ const css = [
 ]
 await writeFile('dist/content.css', css.join('\n\n'))
 await copyFile('src/manifest.json', 'dist/manifest.json')
+// MIT requires the notices to travel with the code
+await copyFile('LICENSE', 'dist/LICENSE')
+await copyFile(
+  'node_modules/@tanstack/highlight/LICENSE',
+  'dist/LICENSE.tanstack-highlight',
+)
