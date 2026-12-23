@@ -1,0 +1,405 @@
+/* Chrome's Pretty-print bar rounds integers above 2^53 */
+html.json-lens-page .json-formatter-container {
+  display: none !important;
+}
+
+html[data-jl-scheme='light'] {
+  color-scheme: light !important;
+}
+
+html[data-jl-scheme='dark'] {
+  color-scheme: dark !important;
+}
+
+html.json-lens-active body {
+  margin: 0;
+}
+
+html.json-lens-active body > :not(#json-lens, #json-lens-header) {
+  display: none !important;
+}
+
+html:not(.json-lens-active) #json-lens {
+  display: none;
+}
+
+#json-lens pre.th-code {
+  box-sizing: border-box;
+  min-height: calc(100vh - 48px);
+  margin: 0;
+  tab-size: 4;
+  font: var(--jl-font-size) / 1.5 var(--jl-font);
+}
+
+#json-lens code {
+  font: inherit;
+}
+
+html.json-lens-wrap :is(#json-lens pre.th-code, body > pre) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Out-of-flow gutter keeps tab stops aligned */
+#json-lens .th-line {
+  display: block;
+  box-sizing: border-box;
+  position: relative;
+  padding-left: 2em;
+  /* Keeps gutter hover fast on large files */
+  content-visibility: auto;
+  contain-intrinsic-height: auto 1.5em;
+}
+
+#json-lens .th-line[hidden] {
+  display: none;
+}
+
+#json-lens .th-line::before {
+  display: none;
+}
+
+html.json-lens-numbers #json-lens .th-line {
+  padding-left: 5.5em;
+}
+
+html.json-lens-numbers #json-lens .th-line::before {
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  box-sizing: content-box;
+  width: 3em;
+}
+
+#json-lens .th-line[data-tail]::after {
+  content: attr(data-tail);
+  color: var(--th-comment);
+}
+
+#json-lens .jl-fold {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1em;
+  height: 1.5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--th-comment);
+  cursor: pointer;
+}
+
+html.json-lens-numbers #json-lens .jl-fold {
+  left: 3.75em;
+}
+
+#json-lens .jl-fold::before {
+  content: '';
+  position: absolute;
+  top: 0.5em;
+  left: 0.2em;
+  width: 0.35em;
+  height: 0.35em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+
+#json-lens .jl-fold[aria-expanded='false']::before {
+  rotate: -45deg;
+}
+
+/* Collapsed blocks keep their arrow */
+#json-lens .jl-fold[aria-expanded='true'] {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+#json-lens.jl-gutter-hover .jl-fold,
+#json-lens .jl-fold:focus-visible {
+  opacity: 1;
+}
+
+#json-lens .jl-fold:hover {
+  color: var(--th-token);
+}
+
+html.json-lens-wrap #json-lens .th-line {
+  width: 100%;
+}
+
+html[data-jl-scheme] #json-lens-header {
+  --ui-bg: #fff;
+  --ui-fg: #09090b;
+  --ui-muted: #f4f4f5;
+  --ui-muted-fg: #71717a;
+  --ui-border: #e4e4e7;
+  --ui-outline: var(--ui-border);
+  --ui-button-bg: var(--ui-bg);
+  --ui-button-hover: var(--ui-muted);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  /* Keeps select-all to the JSON */
+  user-select: none;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font:
+    500 13px / 20px system-ui,
+    sans-serif;
+}
+
+html[data-jl-scheme='dark'] #json-lens-header {
+  --ui-bg: #09090b;
+  --ui-fg: #fafafa;
+  --ui-muted: #27272a;
+  --ui-muted-fg: #a1a1aa;
+  --ui-border: #27272a;
+  --ui-outline: #52525b;
+  --ui-button-bg: #27272a;
+  --ui-button-hover: #3f3f46;
+}
+
+#json-lens-header dl {
+  display: flex;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#json-lens-header dl div {
+  display: flex;
+  gap: 6px;
+}
+
+#json-lens-header dt {
+  color: var(--ui-muted-fg);
+  font-weight: 400;
+}
+
+#json-lens-header dd {
+  margin: 0;
+}
+
+#json-lens-bar {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+
+#json-lens-bar * {
+  box-sizing: border-box;
+}
+
+#json-lens-bar :is(button, select, input) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+#json-lens-bar :is(button, select, input):focus-visible {
+  outline: 2px solid var(--ui-muted-fg);
+  outline-offset: 2px;
+}
+
+#json-lens-bar > button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-outline);
+  border-radius: 8px;
+  background: var(--ui-button-bg);
+  box-shadow: 0 1px 2px #0000000d;
+}
+
+#json-lens-bar > button:hover,
+#json-lens-bar > button[aria-expanded='true'] {
+  background: var(--ui-button-hover);
+}
+
+#json-lens-bar > button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#json-lens-panel {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  width: 288px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  border: 1px solid var(--ui-outline);
+  border-radius: 12px;
+  background: var(--ui-bg);
+  box-shadow:
+    0 10px 15px -3px #0000001a,
+    0 4px 6px -4px #0000001a;
+}
+
+#json-lens-panel[hidden] {
+  display: none;
+}
+
+#json-lens-panel section {
+  padding: 12px 16px;
+}
+
+#json-lens-panel section + section {
+  border-top: 1px solid var(--ui-border);
+}
+
+#json-lens-panel h2 {
+  margin: 0 0 4px;
+  color: var(--ui-muted-fg);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#json-lens-panel .jl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+
+#json-lens-panel .jl-select {
+  position: relative;
+}
+
+#json-lens-panel .jl-select::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--ui-muted-fg);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+#json-lens-panel select {
+  appearance: none;
+  width: 148px;
+  height: 32px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--ui-outline);
+  border-radius: 8px;
+  background: var(--ui-bg);
+}
+
+#json-lens-panel .jl-segmented {
+  display: flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--ui-muted);
+}
+
+#json-lens-panel .jl-segmented label {
+  position: relative;
+}
+
+#json-lens-panel .jl-segmented input {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  border-radius: 6px;
+}
+
+#json-lens-panel .jl-segmented span {
+  display: block;
+  min-width: 32px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--ui-muted-fg);
+  font-size: 12px;
+  text-align: center;
+}
+
+#json-lens-panel .jl-segmented input:checked + span {
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  box-shadow: 0 1px 3px #0003;
+}
+
+#json-lens-panel .jl-segmented input:focus-visible + span {
+  outline: 2px solid var(--ui-muted-fg);
+}
+
+#json-lens-panel .jl-switch {
+  appearance: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ui-border);
+  transition: background 0.15s;
+}
+
+#json-lens-panel .jl-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #0004;
+  transition: translate 0.15s;
+}
+
+html[data-jl-scheme='dark'] #json-lens-panel .jl-switch:not(:checked) {
+  background: #3f3f46;
+}
+
+#json-lens-panel .jl-switch:checked {
+  background: var(--ui-fg);
+}
+
+#json-lens-panel .jl-switch:checked::after {
+  background: var(--ui-bg);
+  translate: 16px;
+}
+
+html.json-lens-page body {
+  padding-top: 48px;
+}
+
+/* Drops the space Chrome reserves for its hidden bar */
+html.json-lens-page body > pre {
+  margin: 0 !important;
+  padding: 16px !important;
+}
+
+#json-lens-panel footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--ui-border);
+}
+
+#json-lens-panel .jl-reset {
+  width: 100%;
+  height: 32px;
+  border: 1px solid var(--ui-outline);
+  border-radius: 8px;
+  background: var(--ui-bg);
+}
+
+#json-lens-panel .jl-reset:hover {
+  background: var(--ui-muted);
+}

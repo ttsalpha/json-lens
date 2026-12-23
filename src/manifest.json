@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "JSON Lens",
+  "version": "0.1.0",
+  "description": "Format and highlight JSON responses.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ]
+}
